@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL - @{{ owner_id }}</title>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; background: linear-gradient(45deg, #ff0050, #ff00a5); height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 30px; width: 85%; max-width: 380px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .profile { width: 70px; height: 70px; background: #eee; border-radius: 50%; margin: -65px auto 15px; border: 5px solid white; }
+        .username { font-weight: bold; font-size: 18px; margin-bottom: 5px; }
+        .bubble { background: #f3f3f3; border-radius: 20px; padding: 20px; margin: 20px 0; }
+        textarea { width: 100%; border: none; background: transparent; resize: none; outline: none; font-size: 18px; height: 100px; text-align: right; }
+        button { background: black; color: white; border: none; padding: 15px; border-radius: 30px; font-weight: bold; width: 100%; cursor: pointer; font-size: 18px; transition: 0.3s; }
+        button:hover { transform: scale(1.02); }
+        .verify-box { margin-top: 20px; font-size: 13px; color: #777; border-top: 1px solid #eee; padding-top: 15px; }
+        .verify-box a { color: #ff0050; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="profile"></div>
+        <div class="username">@{{ owner_id }}</div>
+        <p style="color: #555;">שלחו לי הודעות אנונימיות!</p>
+        <form action="/send_message" method="post">
+            <input type="hidden" name="owner_id" value="{{ owner_id }}">
+            <div class="bubble">
+                <textarea name="question" placeholder="כתבו כאן..." required></textarea>
+            </div>
+            <button type="submit">שלח הודעה!</button>
+        </form>
+        <div class="verify-box">
+            רוצה לקבל אישור קריאה למכשיר שלך? <br>
+            <a href="/play/{{ owner_id }}">הפעל אישורי מסירה כאן</a>
+        </div>
+    </div>
+</body>
+</html>

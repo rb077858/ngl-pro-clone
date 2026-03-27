@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אישור מסירה | NGL</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0f2f5; }
+        .box { background: white; padding: 40px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 320px; }
+        input { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #ff0050; color: white; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        iframe { width: 100%; height: 100vh; border: none; }
+    </style>
+</head>
+<body>
+    {% if not registered %}
+    <div class="box">
+        <h2 style="margin-top:0; color:#ff0050;">אישור מסירה</h2>
+        <p style="font-size: 14px; color: #666;">הזן את שמך כדי להפעיל אישורי קריאה למכשיר זה</p>
+        <form action="/register_ip" method="post">
+            <input type="hidden" name="owner_id" value="{{ owner_id }}">
+            <input type="text" name="real_name" placeholder="השם שלך" required>
+            <button type="submit">הפעל שירות והמשך</button>
+        </form>
+    </div>
+    {% else %}
+    <iframe src="https://chromedino.com/"></iframe>
+    {% endif %}
+</body>
+</html>

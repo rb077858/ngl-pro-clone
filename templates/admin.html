@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>לוח בקרה - NGL Pro</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f8f9fa; padding: 20px; margin: 0; }
+        .container { max-width: 650px; margin: 0 auto; }
+        .header { background: white; padding: 25px; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .link-row { margin-bottom: 20px; padding: 15px; border-radius: 12px; border: 1px solid #eee; }
+        .link-row label { display: block; font-weight: bold; font-size: 15px; margin-bottom: 8px; color: #ff0050; }
+        .link-input-group { display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; background: #fdfdfd; font-size: 14px; }
+        .copy-btn { background: #000; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        .message-card { background: white; padding: 20px; border-radius: 18px; margin-bottom: 15px; border-right: 8px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .high { border-right-color: #00b894; }
+        .medium { border-right-color: #f1c40f; }
+        .sender-tag { font-weight: bold; font-size: 15px; margin-bottom: 8px; }
+        .status-pill { font-size: 11px; padding: 3px 10px; border-radius: 12px; color: white; margin-right: 5px; }
+        .pill-high { background: #00b894; }
+        .pill-medium { background: #f1c40f; color: black; }
+        .explainer { font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4; }
+        .admin-box { background: #f1f2f6; border: 2px solid #2f3542; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>שלום @{{ owner_id }}</h1>
+            
+            <div class="link-row">
+                <label>📤 קישור לקבלת שאלות:</label>
+                <p class="explainer">זה הקישור הרגיל ששמים בסטורי.</p>
+                <div class="link-input-group">
+                    <input id="l1" readonly value="{{ links.short_ask }}">
+                    <button class="copy-btn" onclick="cp('l1')">העתק</button>
+                </div>
+            </div>
+
+            <div class="link-row" style="background: #fff5f7; border-color: #ff0050;">
+                <label>🔥 קישור ה"מלכודת":</label>
+                <p class="explainer">
+                    <b>שלח את זה לכולם!</b> מי שיכתוב כאן את השם שלו - אתה תראה מיד את כל ההודעות שהוא שלח עם השם האמיתי שלו!
+                </p>
+                <div class="link-input-group">
+                    <input id="l2" readonly value="{{ links.short_play }}">
+                    <button class="copy-btn" onclick="cp('l2')" style="background: #ff0050;">העתק מלכודת</button>
+                </div>
+            </div>
+
+            <div class="link-row admin-box">
+                <label style="color: #2f3542;">🔐 קישור הניהול האישי שלך:</label>
+                <p class="explainer">שמור את הקישור הזה אצלך בפתקים. הוא מוביל ישירות לכאן.</p>
+                <div class="link-input-group">
+                    <input id="l3" readonly value="{{ links.short_admin }}">
+                    <button class="copy-btn" onclick="cp('l3')" style="background: #2f3542;">העתק אדמין</button>
+                </div>
+            </div>
+        </div>
+
+        <h2>הודעות:</h2>
+        {% for msg in messages %}
+        <div class="message-card {{ msg.confidence }}">
+            <div class="sender-tag">
+                {% if msg.confidence == "high" %}
+                    <span style="color: #00b894;">{{ msg.real_name }}</span>
+                    <span class="status-pill pill-high">מכשיר זוהה ✅</span>
+                {% elif msg.confidence == "medium" %}
+                    <span style="color: #d35400;">{{ msg.real_name }}</span>
+                    <span class="status-pill pill-medium">זיהוי משוער ⚠️</span>
+                {% else %}
+                    <span style="color: #636e72;">אנונימי 🔒</span>
+                {% endif %}
+            </div>
+            <div style="font-size: 18px;">{{ msg.content }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    <script>function cp(id){ var t=document.getElementById(id); t.select(); document.execCommand("copy"); alert("הועתק!"); }</script>
+</body>
+</html>

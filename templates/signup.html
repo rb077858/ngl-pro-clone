@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8"><title>NGL - הרשמה</title>
+    <style>
+        body { font-family: sans-serif; background: linear-gradient(45deg, #ff0050, #ff00a5); color: white; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .box { background: white; color: black; padding: 40px; border-radius: 25px; text-align: center; width: 320px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: black; color: white; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>צור קישור NGL</h2>
+        <form action="/create_account" method="post">
+            <input type="text" name="username" placeholder="שם משתמש רצוי" required>
+            <input type="password" name="password" placeholder="בחר סיסמה" required>
+            <button type="submit">צור קישור עכשיו!</button>
+        </form>
+    </div>
+</body>
+</html>
